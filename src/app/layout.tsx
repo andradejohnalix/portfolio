@@ -26,6 +26,7 @@ const monoFont = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "John Alix Andrade | Full-Stack Web Developer",
   description: "John Alix Andrade - Full-Stack Web Developer building thoughtful and practical web applications.",
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
