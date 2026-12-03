@@ -1,18 +1,15 @@
-const skills = ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Laravel", "MySQL", "Prisma", "Git & GitHub", "Java", "PHP", "REST APIs", "Java Swing", "SQL", "Responsive Web Design"];
-const projects = [
-  { number: "01", category: "Featured project · Web application", title: "ACES QTrack", description: "A campus service queue management application. A team capstone that I independently designed and developed across the frontend, backend, database, and UI/UX.", stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma"], href: "/projects/qtrack", linkText: "Read case study" },
-  { number: "02", category: "More work", title: "More projects coming soon", description: "I'm continuing to build practical web applications and will share additional projects here as they are ready.", stack: ["In progress"], href: "https://github.com/andradejohnalix", linkText: "Explore GitHub" },
-];
-export default function Home() {
-  return (
-    <main id="home">
-      <header className="site-header"><div className="shell nav-inner"><a className="brand" href="#home"><span className="brand-mark">JA.</span><span>John Alix Andrade</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><a className="nav-cta" href="#contact">Let's connect <span aria-hidden="true">↗</span></a></div></header>
-      <section className="hero shell" aria-labelledby="hero-title"><div className="hero-inner"><span className="eyebrow"><span className="status-dot"/> FULL-STACK WEB DEVELOPER</span><h1 id="hero-title">Building systems.<br/><em>Solving problems.</em><br/>Creating impact.</h1><p className="hero-description">I'm John Alix Andrade, a Full-Stack Web Developer and Information Systems student. I build thoughtful, practical web applications that make everyday processes simpler.</p><div className="hero-actions"><a className="button button-dark" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a className="button button-outline" href="#contact">Get in touch</a></div><div className="hero-footnote"><span>BASED IN THE PHILIPPINES</span><span>SCROLL TO EXPLORE ↓</span></div></div><div className="hero-orbit" aria-hidden="true"><div className="orbit-ring orbit-one"/><div className="orbit-ring orbit-two"/><span className="orbit-center">design<br/>& code<span className="orbit-star">✳</span></span></div></section>
-      <section className="section section-tint" id="about"><div className="shell about-grid"><div><p className="section-kicker">01 / ABOUT</p><h2>Curious by nature.<br/><em>Driven to build.</em></h2></div><div className="section-copy"><p>I'm a Bachelor of Science in Information Systems student based in Panabo City, Davao del Norte, Philippines. I enjoy turning complex workflows into straightforward digital experiences.</p><p>My focus is on full-stack web development with Next.js, React, TypeScript, Laravel, and MySQL. I also have experience building Java applications, working with databases, and developing practical school and community systems. I value clarity, usability, and continuous learning.</p><a className="text-link" href="https://github.com/andradejohnalix" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a></div></div></section>
-      <section className="section shell" id="skills"><p className="section-kicker">02 / EXPERTISE</p><div className="section-heading-row"><h2>Tools of the <em>trade.</em></h2><p>Technologies I use and continue to explore.</p></div><div className="skills-grid">{skills.map((skill,i)=><div className="skill" key={skill}><span className="skill-index">{String(i+1).padStart(2,"0")}</span><span>{skill}</span><span aria-hidden="true">↗</span></div>)}</div></section>
-      <section className="section section-tint" id="projects"><div className="shell"><p className="section-kicker">03 / SELECTED WORK</p><div className="section-heading-row"><h2>Work that <em>matters.</em></h2><p>Real-world challenges, considered solutions.</p></div><div className="project-list">{projects.map(project=><article className="project" key={project.number}><div className="project-art"><span className="project-art-top">JOHN ALIX / PROJECT {project.number}</span><div className="project-art-title">{project.number==="01"?"Q / TRACK":"WHAT'S NEXT?"}</div><span className="project-art-bottom">{project.category}</span></div><div className="project-info"><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.stack.map(s=><span className="tag" key={s}>{s}</span>)}</div><a className="text-link" href={project.href} {...(project.href.startsWith("http") ? {target:"_blank",rel:"noopener noreferrer"} : {})}>{project.linkText} ↗</a></div></article>)}</div></div></section>
-      <section className="section contact-section shell" id="contact"><p className="section-kicker">04 / CONTACT</p><h2>Have something<br/><em>in mind?</em></h2><p>I'm based in Panabo City, Davao del Norte, Philippines, and interested in web development opportunities, collaboration, and meaningful projects. You can reach me through my GitHub profile.</p><a className="button button-dark" href="https://github.com/andradejohnalix" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a></section>
-      <footer className="footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} John Alix Andrade</span><span>Designed with intention. Built with Next.js.</span><a href="#home">Back to top ↑</a></div></footer>
-    </main>
-  );
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { PortfolioHome } from "@/components/portfolio/portfolio-home";
+import { getProjects } from "@/lib/projects";
+import { getProfile } from "@/lib/profile";
+
+async function PortfolioContent() {
+  await connection();
+  const [projects, profile] = await Promise.all([getProjects(), getProfile()]);
+  return <PortfolioHome projects={projects} profile={profile}/>;
+}
+
+export default function HomePage() {
+  return <Suspense fallback={<main className="page-shell portfolio-loading" aria-busy="true">Loading portfolio…</main>}><PortfolioContent/></Suspense>;
 }

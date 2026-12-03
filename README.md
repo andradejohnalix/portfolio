@@ -1,40 +1,18 @@
-﻿# portfolio
+# John Alix Andrade — Portfolio CMS
 
-My personal developer portfolio showcasing my skills and projects.
+Dark editorial portfolio with Prisma ORM over Supabase PostgreSQL, Supabase Auth and Storage, and a protected owner workspace.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Local setup
 
-## Getting Started
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local`. Set the Supabase project API URL, publishable/anon key, and verified owner email.
+3. In Supabase Auth, create and verify the owner user. Keep `ADMIN_EMAIL` set to this exact account email and disable public signups after creating the user.
+4. Add the Supabase PostgreSQL connection URI as `DATABASE_URL` in ignored `.env.local`. Use the Session Pooler URI if the direct database host is IPv6-only from your network. Optionally set `DIRECT_URL` to a separate direct/session-pooler URI for schema sync. Download Supabase's root CA from **Project Settings → Database → SSL Configuration** to `public/supabase-prod-ca-2021.crt`. Keep SSL verification enabled and URL-encode reserved characters in the password. Never put a database password in a `NEXT_PUBLIC_` variable or `.env.example`.
+5. Run `npm run db:sync`. This applies the SQL migration once, preserves existing project rows and buckets, and configures the owner email setting used by Storage RLS. Prisma Client is generated automatically after installation and schema sync.
+6. Start the app with `npm run dev`. Sign in at `/login`; the private dashboard is at `/admin`. Use `npm run db:studio` to inspect the mapped PostgreSQL tables in Prisma Studio.
 
-First, run the development server:
+Prisma handles server-side reads and writes to the existing `profile` and `projects` tables. `prisma/schema.prisma` maps those tables but does not own their migration history; `supabase/migrations/` remains the source of truth for tables, RLS, and storage buckets. The initial migration seeds ACES QTrack only when no row with that title exists. Supabase Auth still protects owner actions, and Supabase Storage handles image uploads.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Storage
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Both buckets are public for image delivery. The owner email is required to upload, update, or delete objects. Avatar images accept PNG, JPEG, and WebP up to 5 MB; project screenshots allow up to 8 MB.
