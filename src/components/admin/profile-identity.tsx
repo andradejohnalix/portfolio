@@ -4,12 +4,14 @@ import { createBrowserClient } from "@supabase/ssr";
 import { Check, ImagePlus, LoaderCircle, Save, UploadCloud } from "lucide-react";
 import { saveProfile } from "@/app/actions/profile";
 import type { Profile } from "@/lib/profile";
+import { OperationOverlay } from "@/components/admin/operation-overlay";
 
 export function ProfileIdentity({ initialProfile }: { initialProfile: Profile }) {
   const [profile, setProfile] = useState(initialProfile);
   const [busy, startTransition] = useTransition();
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
+  const [operation, setOperation] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function upload(file: File | undefined) {
@@ -25,6 +27,7 @@ export function ProfileIdentity({ initialProfile }: { initialProfile: Profile })
       return;
     }
     setUploading(true);
+    setOperation(true);
     setMessage("");
     try {
       const supabase = createBrowserClient(url, key);
@@ -39,6 +42,7 @@ export function ProfileIdentity({ initialProfile }: { initialProfile: Profile })
       setMessage(error instanceof Error ? error.message : "Avatar upload failed.");
     } finally {
       setUploading(false);
+      setOperation(false);
       if (fileRef.current) fileRef.current.value = "";
     }
   }
@@ -48,21 +52,25 @@ export function ProfileIdentity({ initialProfile }: { initialProfile: Profile })
     const form = new FormData(event.currentTarget);
     form.set("avatar_url", profile.avatar_url ?? "");
     form.set("available_for_work", profile.available_for_work ? "on" : "");
+    setOperation(true);
     startTransition(async () => {
       try {
         const result = await saveProfile(form);
         if (result.success === false) {
           setMessage(result.error ?? "Could not save profile.");
+          setOperation(false);
           return;
         }
         setMessage("Profile saved and public portfolio refreshed.");
       } catch (error) {
         setMessage(error instanceof Error ? error.message : "Could not save profile.");
+      } finally {
+        setOperation(false);
       }
     });
   }
 
-  return <form className="profile-editor panel" onSubmit={submit}>
+  return <><form className="profile-editor panel" onSubmit={submit}>
     <div className="admin-form-title">
       <div><span className="micro-label">PROFILE & IDENTITY</span><h2>Make it yours</h2></div>
       <span className="admin-online"><i/> PUBLIC PROFILE</span>
@@ -83,5 +91,5 @@ export function ProfileIdentity({ initialProfile }: { initialProfile: Profile })
     <label className="featured-toggle identity-availability"><input type="checkbox" checked={profile.available_for_work} onChange={(event) => setProfile({ ...profile, available_for_work: event.target.checked })}/><span><strong>Available for work</strong><small>Show the availability indicator on the public portfolio.</small></span></label>
     {message && <p className="admin-message" role="status">{message}</p>}
     <div className="admin-form-actions"><button className="gold-button" disabled={busy || uploading}><Save size={15}/>{busy ? "Saving…" : "Save profile"}</button><span className="preview-footnote"><Check size={14}/> Changes revalidate the homepage immediately.</span></div>
-  </form>;
+  </form>{operation && <OperationOverlay label={uploading ? "Uploading profile photo…" : "Saving profile changes…"}/>}</>;
 }
