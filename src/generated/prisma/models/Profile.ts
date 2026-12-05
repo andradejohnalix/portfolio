@@ -38,7 +38,10 @@ export type ProfileMinAggregateOutputType = {
   id: number | null
   full_name: string | null
   role_title: string | null
+  hero_headline_prefix: string | null
+  hero_headline_highlight: string | null
   hero_bio: string | null
+  avatar_badge_text: string | null
   location: string | null
   available_for_work: boolean | null
   avatar_url: string | null
@@ -52,7 +55,10 @@ export type ProfileMaxAggregateOutputType = {
   id: number | null
   full_name: string | null
   role_title: string | null
+  hero_headline_prefix: string | null
+  hero_headline_highlight: string | null
   hero_bio: string | null
+  avatar_badge_text: string | null
   location: string | null
   available_for_work: boolean | null
   avatar_url: string | null
@@ -66,7 +72,10 @@ export type ProfileCountAggregateOutputType = {
   id: number
   full_name: number
   role_title: number
+  hero_headline_prefix: number
+  hero_headline_highlight: number
   hero_bio: number
+  avatar_badge_text: number
   location: number
   available_for_work: number
   avatar_url: number
@@ -90,7 +99,10 @@ export type ProfileMinAggregateInputType = {
   id?: true
   full_name?: true
   role_title?: true
+  hero_headline_prefix?: true
+  hero_headline_highlight?: true
   hero_bio?: true
+  avatar_badge_text?: true
   location?: true
   available_for_work?: true
   avatar_url?: true
@@ -104,7 +116,10 @@ export type ProfileMaxAggregateInputType = {
   id?: true
   full_name?: true
   role_title?: true
+  hero_headline_prefix?: true
+  hero_headline_highlight?: true
   hero_bio?: true
+  avatar_badge_text?: true
   location?: true
   available_for_work?: true
   avatar_url?: true
@@ -118,7 +133,10 @@ export type ProfileCountAggregateInputType = {
   id?: true
   full_name?: true
   role_title?: true
+  hero_headline_prefix?: true
+  hero_headline_highlight?: true
   hero_bio?: true
+  avatar_badge_text?: true
   location?: true
   available_for_work?: true
   avatar_url?: true
@@ -219,7 +237,10 @@ export type ProfileGroupByOutputType = {
   id: number
   full_name: string
   role_title: string
+  hero_headline_prefix: string
+  hero_headline_highlight: string
   hero_bio: string
+  avatar_badge_text: string
   location: string
   available_for_work: boolean
   avatar_url: string | null
@@ -256,7 +277,10 @@ export type ProfileWhereInput = {
   id?: Prisma.IntFilter<"Profile"> | number
   full_name?: Prisma.StringFilter<"Profile"> | string
   role_title?: Prisma.StringFilter<"Profile"> | string
+  hero_headline_prefix?: Prisma.StringFilter<"Profile"> | string
+  hero_headline_highlight?: Prisma.StringFilter<"Profile"> | string
   hero_bio?: Prisma.StringFilter<"Profile"> | string
+  avatar_badge_text?: Prisma.StringFilter<"Profile"> | string
   location?: Prisma.StringFilter<"Profile"> | string
   available_for_work?: Prisma.BoolFilter<"Profile"> | boolean
   avatar_url?: Prisma.StringNullableFilter<"Profile"> | string | null
@@ -270,7 +294,10 @@ export type ProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role_title?: Prisma.SortOrder
+  hero_headline_prefix?: Prisma.SortOrder
+  hero_headline_highlight?: Prisma.SortOrder
   hero_bio?: Prisma.SortOrder
+  avatar_badge_text?: Prisma.SortOrder
   location?: Prisma.SortOrder
   available_for_work?: Prisma.SortOrder
   avatar_url?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -287,7 +314,10 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
   full_name?: Prisma.StringFilter<"Profile"> | string
   role_title?: Prisma.StringFilter<"Profile"> | string
+  hero_headline_prefix?: Prisma.StringFilter<"Profile"> | string
+  hero_headline_highlight?: Prisma.StringFilter<"Profile"> | string
   hero_bio?: Prisma.StringFilter<"Profile"> | string
+  avatar_badge_text?: Prisma.StringFilter<"Profile"> | string
   location?: Prisma.StringFilter<"Profile"> | string
   available_for_work?: Prisma.BoolFilter<"Profile"> | boolean
   avatar_url?: Prisma.StringNullableFilter<"Profile"> | string | null
@@ -301,7 +331,10 @@ export type ProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role_title?: Prisma.SortOrder
+  hero_headline_prefix?: Prisma.SortOrder
+  hero_headline_highlight?: Prisma.SortOrder
   hero_bio?: Prisma.SortOrder
+  avatar_badge_text?: Prisma.SortOrder
   location?: Prisma.SortOrder
   available_for_work?: Prisma.SortOrder
   avatar_url?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -323,7 +356,10 @@ export type ProfileScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Profile"> | number
   full_name?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   role_title?: Prisma.StringWithAggregatesFilter<"Profile"> | string
+  hero_headline_prefix?: Prisma.StringWithAggregatesFilter<"Profile"> | string
+  hero_headline_highlight?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   hero_bio?: Prisma.StringWithAggregatesFilter<"Profile"> | string
+  avatar_badge_text?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   location?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   available_for_work?: Prisma.BoolWithAggregatesFilter<"Profile"> | boolean
   avatar_url?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
@@ -337,7 +373,10 @@ export type ProfileCreateInput = {
   id?: number
   full_name?: string
   role_title?: string
+  hero_headline_prefix?: string
+  hero_headline_highlight?: string
   hero_bio?: string
+  avatar_badge_text?: string
   location?: string
   available_for_work?: boolean
   avatar_url?: string | null
@@ -351,7 +390,10 @@ export type ProfileUncheckedCreateInput = {
   id?: number
   full_name?: string
   role_title?: string
+  hero_headline_prefix?: string
+  hero_headline_highlight?: string
   hero_bio?: string
+  avatar_badge_text?: string
   location?: string
   available_for_work?: boolean
   avatar_url?: string | null
@@ -365,7 +407,10 @@ export type ProfileUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role_title?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_highlight?: Prisma.StringFieldUpdateOperationsInput | string
   hero_bio?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar_badge_text?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   available_for_work?: Prisma.BoolFieldUpdateOperationsInput | boolean
   avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -379,7 +424,10 @@ export type ProfileUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role_title?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_highlight?: Prisma.StringFieldUpdateOperationsInput | string
   hero_bio?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar_badge_text?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   available_for_work?: Prisma.BoolFieldUpdateOperationsInput | boolean
   avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -393,7 +441,10 @@ export type ProfileCreateManyInput = {
   id?: number
   full_name?: string
   role_title?: string
+  hero_headline_prefix?: string
+  hero_headline_highlight?: string
   hero_bio?: string
+  avatar_badge_text?: string
   location?: string
   available_for_work?: boolean
   avatar_url?: string | null
@@ -407,7 +458,10 @@ export type ProfileUpdateManyMutationInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role_title?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_highlight?: Prisma.StringFieldUpdateOperationsInput | string
   hero_bio?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar_badge_text?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   available_for_work?: Prisma.BoolFieldUpdateOperationsInput | boolean
   avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -421,7 +475,10 @@ export type ProfileUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   full_name?: Prisma.StringFieldUpdateOperationsInput | string
   role_title?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  hero_headline_highlight?: Prisma.StringFieldUpdateOperationsInput | string
   hero_bio?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar_badge_text?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   available_for_work?: Prisma.BoolFieldUpdateOperationsInput | boolean
   avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -435,7 +492,10 @@ export type ProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role_title?: Prisma.SortOrder
+  hero_headline_prefix?: Prisma.SortOrder
+  hero_headline_highlight?: Prisma.SortOrder
   hero_bio?: Prisma.SortOrder
+  avatar_badge_text?: Prisma.SortOrder
   location?: Prisma.SortOrder
   available_for_work?: Prisma.SortOrder
   avatar_url?: Prisma.SortOrder
@@ -453,7 +513,10 @@ export type ProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role_title?: Prisma.SortOrder
+  hero_headline_prefix?: Prisma.SortOrder
+  hero_headline_highlight?: Prisma.SortOrder
   hero_bio?: Prisma.SortOrder
+  avatar_badge_text?: Prisma.SortOrder
   location?: Prisma.SortOrder
   available_for_work?: Prisma.SortOrder
   avatar_url?: Prisma.SortOrder
@@ -467,7 +530,10 @@ export type ProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   full_name?: Prisma.SortOrder
   role_title?: Prisma.SortOrder
+  hero_headline_prefix?: Prisma.SortOrder
+  hero_headline_highlight?: Prisma.SortOrder
   hero_bio?: Prisma.SortOrder
+  avatar_badge_text?: Prisma.SortOrder
   location?: Prisma.SortOrder
   available_for_work?: Prisma.SortOrder
   avatar_url?: Prisma.SortOrder
@@ -511,7 +577,10 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   full_name?: boolean
   role_title?: boolean
+  hero_headline_prefix?: boolean
+  hero_headline_highlight?: boolean
   hero_bio?: boolean
+  avatar_badge_text?: boolean
   location?: boolean
   available_for_work?: boolean
   avatar_url?: boolean
@@ -525,7 +594,10 @@ export type ProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   full_name?: boolean
   role_title?: boolean
+  hero_headline_prefix?: boolean
+  hero_headline_highlight?: boolean
   hero_bio?: boolean
+  avatar_badge_text?: boolean
   location?: boolean
   available_for_work?: boolean
   avatar_url?: boolean
@@ -539,7 +611,10 @@ export type ProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   full_name?: boolean
   role_title?: boolean
+  hero_headline_prefix?: boolean
+  hero_headline_highlight?: boolean
   hero_bio?: boolean
+  avatar_badge_text?: boolean
   location?: boolean
   available_for_work?: boolean
   avatar_url?: boolean
@@ -553,7 +628,10 @@ export type ProfileSelectScalar = {
   id?: boolean
   full_name?: boolean
   role_title?: boolean
+  hero_headline_prefix?: boolean
+  hero_headline_highlight?: boolean
   hero_bio?: boolean
+  avatar_badge_text?: boolean
   location?: boolean
   available_for_work?: boolean
   avatar_url?: boolean
@@ -563,7 +641,7 @@ export type ProfileSelectScalar = {
   updated_at?: boolean
 }
 
-export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "full_name" | "role_title" | "hero_bio" | "location" | "available_for_work" | "avatar_url" | "github_url" | "linkedin_url" | "email" | "updated_at", ExtArgs["result"]["profile"]>
+export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "full_name" | "role_title" | "hero_headline_prefix" | "hero_headline_highlight" | "hero_bio" | "avatar_badge_text" | "location" | "available_for_work" | "avatar_url" | "github_url" | "linkedin_url" | "email" | "updated_at", ExtArgs["result"]["profile"]>
 
 export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Profile"
@@ -572,7 +650,10 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     full_name: string
     role_title: string
+    hero_headline_prefix: string
+    hero_headline_highlight: string
     hero_bio: string
+    avatar_badge_text: string
     location: string
     available_for_work: boolean
     avatar_url: string | null
@@ -1006,7 +1087,10 @@ export interface ProfileFieldRefs {
   readonly id: Prisma.FieldRef<"Profile", 'Int'>
   readonly full_name: Prisma.FieldRef<"Profile", 'String'>
   readonly role_title: Prisma.FieldRef<"Profile", 'String'>
+  readonly hero_headline_prefix: Prisma.FieldRef<"Profile", 'String'>
+  readonly hero_headline_highlight: Prisma.FieldRef<"Profile", 'String'>
   readonly hero_bio: Prisma.FieldRef<"Profile", 'String'>
+  readonly avatar_badge_text: Prisma.FieldRef<"Profile", 'String'>
   readonly location: Prisma.FieldRef<"Profile", 'String'>
   readonly available_for_work: Prisma.FieldRef<"Profile", 'Boolean'>
   readonly avatar_url: Prisma.FieldRef<"Profile", 'String'>

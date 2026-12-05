@@ -6,7 +6,10 @@ export type Profile = {
   id: number;
   full_name: string;
   role_title: string;
+  hero_headline_prefix: string;
+  hero_headline_highlight: string;
   hero_bio: string;
+  avatar_badge_text: string;
   location: string;
   available_for_work: boolean;
   avatar_url: string | null;
@@ -20,8 +23,11 @@ export const defaultProfile: Profile = {
   id: 1,
   full_name: "John Alix Andrade",
   role_title: "Full-Stack Web Developer",
+  hero_headline_prefix: "Building Digital Systems That",
+  hero_headline_highlight: "Users Love.",
   hero_bio: "I build thoughtful digital products that make complex workflows feel clear and useful.",
-  location: "Davao City, Philippines",
+  avatar_badge_text: "Available for Projects",
+  location: "Davao Region, Philippines",
   available_for_work: true,
   avatar_url: null,
   github_url: "https://github.com/andradejohnalix",

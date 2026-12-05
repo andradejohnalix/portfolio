@@ -9,17 +9,20 @@ datasource db {
 }
 
 model Profile {
-  id                 Int      @id @default(1)
-  full_name          String   @default("John Alix Andrade")
-  role_title         String   @default("Full-Stack Web Developer")
-  hero_bio           String   @default("I build thoughtful digital products that make complex workflows feel clear and useful.")
-  location           String   @default("Davao City, Philippines")
-  available_for_work Boolean  @default(true)
-  avatar_url         String?
-  github_url         String?  @default("https://github.com/andradejohnalix")
-  linkedin_url       String?
-  email              String?  @default("andradejohnalix@gmail.com")
-  updated_at         DateTime @default(now()) @db.Timestamptz(6)
+  id                      Int      @id @default(1)
+  full_name               String   @default("John Alix Andrade")
+  role_title              String   @default("Full-Stack Web Developer")
+  hero_headline_prefix    String   @default("Building Digital Systems That")
+  hero_headline_highlight String   @default("Users Love.")
+  hero_bio                String   @default("I build thoughtful digital products that make complex workflows feel clear and useful.")
+  avatar_badge_text       String   @default("Available for Projects")
+  location                String   @default("Davao Region, Philippines")
+  available_for_work      Boolean  @default(true)
+  avatar_url              String?
+  github_url              String?  @default("https://github.com/andradejohnalix")
+  linkedin_url            String?
+  email                   String?  @default("andradejohnalix@gmail.com")
+  updated_at              DateTime @default(now()) @db.Timestamptz(6)
 
   @@map("profile")
   @@schema("public")
