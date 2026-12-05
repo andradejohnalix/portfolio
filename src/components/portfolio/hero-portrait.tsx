@@ -76,6 +76,11 @@ export function HeroPortrait({ avatarUrl, fullName, roleTitle, location }: HeroP
           <Database size={13} className="text-[#98C379]" />
           <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px]">PostgreSQL</span>
         </div>
+
+        <div className="absolute -right-2 bottom-24 hidden items-center gap-2 rounded-full border border-[#27272A] bg-[#141417]/85 px-3 py-1.5 text-xs text-[#FAFAF9] shadow-lg backdrop-blur-md sm:flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E5C07B]" />
+          <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px]">Prisma</span>
+        </div>
       </div>
     </div>
   );

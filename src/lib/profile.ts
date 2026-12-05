@@ -23,9 +23,10 @@ export const defaultProfile: Profile = {
   id: 1,
   full_name: "John Alix Andrade",
   role_title: "Full-Stack Web Developer",
-  hero_headline_prefix: "Building Digital Systems That",
-  hero_headline_highlight: "Users Love.",
-  hero_bio: "I build thoughtful digital products that make complex workflows feel clear and useful.",
+  hero_headline_prefix: "Building Practical Systems That",
+  hero_headline_highlight: "Scale & Perform.",
+  hero_bio:
+    "I'm John Alix Andrade, a Full-Stack Web Developer and Information Systems student based in the Davao Region. I architect end-to-end web applications—from relational PostgreSQL databases and role-based workflows to clean, responsive interfaces.",
   avatar_badge_text: "Available for Projects",
   location: "Davao Region, Philippines",
   available_for_work: true,

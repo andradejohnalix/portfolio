@@ -20,8 +20,8 @@ export async function saveProfile(form: FormData) {
   if (!prisma) throw new Error(getPrismaSetupError() ?? "Database is not ready. Configure Supabase and run npm run db:sync.");
   const full_name = String(form.get("full_name") ?? "").trim();
   const role_title = String(form.get("role_title") ?? "").trim();
-  const hero_headline_prefix = String(form.get("hero_headline_prefix") ?? "").trim() || "Building Digital Systems That";
-  const hero_headline_highlight = String(form.get("hero_headline_highlight") ?? "").trim() || "Users Love.";
+  const hero_headline_prefix = String(form.get("hero_headline_prefix") ?? "").trim() || "Building Practical Systems That";
+  const hero_headline_highlight = String(form.get("hero_headline_highlight") ?? "").trim() || "Scale & Perform.";
   const hero_bio = String(form.get("hero_bio") ?? "").trim();
   const avatar_badge_text = String(form.get("avatar_badge_text") ?? "").trim() || "Available for Projects";
   const location = String(form.get("location") ?? "").trim();

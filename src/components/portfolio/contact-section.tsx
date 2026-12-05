@@ -5,9 +5,9 @@ import type { Profile } from "@/lib/profile";
 
 const INQUIRY_SERVICES = [
   "Full-Stack Web App",
-  "Custom System / POS",
+  "Queueing / POS System",
+  "Database & Backend",
   "UI/UX Redesign",
-  "Freelance Consultation",
 ];
 
 export function ContactSection({ profile }: { profile: Profile }) {

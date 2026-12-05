@@ -65,7 +65,7 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
         <section className="hero-grid items-stretch" id="home">
           <article className="hero-panel panel">
             <div className="hero-topline">
-              <span className="micro-label">{profile.role_title.toUpperCase()} / PORTFOLIO</span>
+              <span className="micro-label">{profile.role_title.toUpperCase()} • INFORMATION SYSTEMS</span>
               {profile.available_for_work && (
                 <span className="availability">
                   <i /> {profile.avatar_badge_text.toUpperCase()}

@@ -1,39 +1,39 @@
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Discovery & Scope",
+    title: "Requirements & Workflow Mapping",
     description:
-      "Align on business goals, user workflows, constraints, and measurable outcomes before writing code.",
+      "Analyze operational bottlenecks, user roles, and edge cases using structured process flows before writing code.",
   },
   {
     step: "02",
-    title: "System Architecture",
+    title: "Relational Schema & Architecture",
     description:
-      "Design the relational database schema, auth boundaries, and API contracts for long-term maintainability.",
+      "Model normalized PostgreSQL tables, entity relationships, RLS policies, and API contracts for data integrity.",
   },
   {
     step: "03",
-    title: "UI/UX Wireframing",
+    title: "Interface & Kiosk Prototyping",
     description:
-      "Map key screens, responsive layouts, and interactive states so every flow feels clear and intentional.",
+      "Design high-contrast, intuitive layouts for admin dashboards, public portals, and self-service screens.",
   },
   {
     step: "04",
-    title: "Full-Stack Development",
+    title: "Full-Stack Type-Safe Build",
     description:
-      "Build modular frontend components and type-safe server actions with Next.js, TypeScript, and PostgreSQL.",
+      "Develop modular components and server logic using Next.js, TypeScript, Prisma/Supabase, and Tailwind CSS.",
   },
   {
     step: "05",
-    title: "Testing & Optimization",
+    title: "Validation & Edge-Case Testing",
     description:
-      "Verify edge cases, accessibility, Core Web Vitals, and zero-error TypeScript & production builds.",
+      "Test role permissions, concurrent data updates, responsive breakpoints, and zero-error TypeScript builds.",
   },
   {
     step: "06",
-    title: "Deployment & Support",
+    title: "Production Deployment & Handover",
     description:
-      "Ship to production with CI/CD, environment hardening, and ongoing iteration as your product grows.",
+      "Deploy to Vercel with environment hardening, live cache revalidation, and documentation for smooth daily use.",
   },
 ];
 
