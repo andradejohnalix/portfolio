@@ -1,5 +1,5 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { getPrisma, getPrismaSetupError } from "@/lib/prisma";
 import { databaseErrorMessage } from "@/lib/database-error";
@@ -81,6 +81,7 @@ export async function saveProfile(form: FormData) {
     } catch { /* A stale public URL should not block saving the profile. */ }
   }
 
+  revalidateTag("portfolio", "max");
   revalidatePath("/");
   revalidatePath("/admin");
   return { success: true };

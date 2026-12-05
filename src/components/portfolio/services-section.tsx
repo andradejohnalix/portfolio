@@ -15,8 +15,8 @@ const SERVICES: ServiceItem[] = [
   {
     id: "fullstack",
     number: "01",
-    title: "Full-Stack Web Applications",
-    tagline: "End-to-end Next.js, React & TypeScript systems built for real-world operations.",
+    title: "Full-Stack Web Development",
+    tagline: "End-to-end Next.js, React & TypeScript applications built for production.",
     deliverables: [
       "Next.js App Router, tRPC & Server Actions",
       "Role-based authentication & admin CMS dashboards",
@@ -28,7 +28,7 @@ const SERVICES: ServiceItem[] = [
     id: "pos-queueing",
     number: "02",
     title: "Queueing, POS & Workflow Systems",
-    tagline: "Digital service management, kiosk interfaces, and inventory tracking.",
+    tagline: "Multi-desk service management, kiosk interfaces, and real-time inventory tracking.",
     deliverables: [
       "Multi-desk queueing & priority routing logic (like ACES QTrack)",
       "Real-time stock movement, SKU & sales tracking",
@@ -40,7 +40,7 @@ const SERVICES: ServiceItem[] = [
     id: "database",
     number: "03",
     title: "Database & Backend Architecture",
-    tagline: "Normalized PostgreSQL schemas, Prisma ORM, and secure Supabase APIs.",
+    tagline: "Normalized PostgreSQL schemas, Prisma ORM, Supabase Auth & Row-Level Security.",
     deliverables: [
       "Relational database modeling (ERD, indexing & atomic transactions)",
       "Supabase Auth, Storage buckets & Row-Level Security (RLS)",
@@ -52,7 +52,7 @@ const SERVICES: ServiceItem[] = [
     id: "uiux",
     number: "04",
     title: "UI/UX & System Redesign",
-    tagline: "Transforming cluttered legacy interfaces into clean, intuitive user experiences.",
+    tagline: "Clean, high-converting dashboards, responsive interfaces, and interactive prototypes.",
     deliverables: [
       "Interactive dashboards, tablet kiosks & display monitors",
       "Component systems with deliberate typography & dark/light themes",
@@ -74,20 +74,22 @@ export function ServicesSection() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
         <div className="min-w-0 lg:sticky lg:top-24">
-          <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-[#FAFAF9] sm:text-4xl">
-            Engineering that turns{" "}
-            <span className="text-[#E5C07B]">ideas into systems.</span>
+          <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs uppercase tracking-[0.14em] text-[#A78BFA]">
+            WHAT I DO
+          </span>
+          <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Engineering Solutions to{" "}
+            <span className="bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent">
+              Scale
+            </span>{" "}
+            Your Operations.
           </h2>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#A1A1AA]">
-            I partner with founders, teams, and local businesses to design and ship
-            practical full-stack software—combining clean UI with solid backend
-            architecture.
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#9CA3AF]">
+            I turn manual workflows, spreadsheets, and fragmented tools into fast,
+            automated full-stack web platforms built for daily reliability.
           </p>
-          <a
-            href="#contact"
-            className="mt-6 inline-flex items-center gap-2 rounded-[6px] border border-[#E5C07B]/50 bg-[#E5C07B]/10 px-4 py-2.5 font-[family-name:var(--font-jetbrains-mono)] text-xs text-[#E5C07B] transition hover:bg-[#E5C07B] hover:text-[#0C0C0E]"
-          >
-            Discuss a project <ChevronRight size={14} />
+          <a href="#contact" className="gold-button mt-6">
+            Discuss a Project <ChevronRight size={15} />
           </a>
         </div>
 
@@ -100,53 +102,55 @@ export function ServicesSection() {
                 key={service.id}
                 type="button"
                 onClick={() => setActiveId(service.id)}
-                className={`w-full min-w-0 overflow-hidden rounded-[10px] border p-5 text-left transition ${
+                className={`w-full min-w-0 overflow-hidden rounded-[16px] border p-5 text-left transition ${
                   isActive
-                    ? "border-[#E5C07B] bg-[#191714] shadow-[0_12px_32px_rgba(229,192,123,0.08)]"
-                    : "border-[#27272A] bg-[#141417] hover:border-[#E5C07B]/40"
+                    ? "border-[#A78BFA]/60 bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] shadow-[0_14px_34px_-10px_rgba(124,58,237,0.6)]"
+                    : "border-[rgba(139,92,246,0.18)] bg-[#13112B] hover:border-[#A78BFA]/45"
                 }`}
               >
                 <div className="flex min-w-0 items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <span
                       className={`mt-1 shrink-0 font-[family-name:var(--font-jetbrains-mono)] text-xs ${
-                        isActive ? "text-[#E5C07B]" : "text-[#A1A1AA]"
+                        isActive ? "text-[#C4B5FD]" : "text-[#A78BFA]"
                       }`}
                     >
                       {service.number}
                     </span>
                     <Icon
                       size={18}
-                      className={`mt-1 shrink-0 ${isActive ? "text-[#E5C07B]" : "text-[#A1A1AA]"}`}
+                      className={`mt-1 shrink-0 ${isActive ? "text-white" : "text-[#A78BFA]"}`}
                     />
-                    <h3 className="min-w-0 flex-1 whitespace-normal break-words font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#FAFAF9]">
+                    <h3 className="min-w-0 flex-1 whitespace-normal break-words font-[family-name:var(--font-jakarta)] text-lg font-bold text-white">
                       {service.title}
                     </h3>
                   </div>
                   <ChevronRight
                     size={16}
                     className={`mt-1 shrink-0 transition-transform ${
-                      isActive ? "rotate-90 text-[#E5C07B]" : "text-[#A1A1AA]"
+                      isActive ? "rotate-90 text-white" : "text-[#9CA3AF]"
                     }`}
                   />
                 </div>
 
-                <p className="mt-2 whitespace-normal break-words text-sm text-[#A1A1AA]">
+                <p
+                  className={`mt-2 whitespace-normal break-words text-sm ${
+                    isActive ? "text-white/90" : "text-[#9CA3AF]"
+                  }`}
+                >
                   {service.tagline}
                 </p>
 
                 {isActive && (
-                  <div className="mt-4 border-t border-[#27272A] pt-4">
-                    <ul className="grid gap-2 sm:grid-cols-1">
+                  <div className="mt-4 border-t border-white/20 pt-4">
+                    <ul className="grid gap-2">
                       {service.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 font-[family-name:var(--font-jetbrains-mono)] text-xs text-[#E5C07B]"
+                          className="flex items-start gap-2 font-[family-name:var(--font-jetbrains-mono)] text-xs text-white"
                         >
-                          <Check size={13} className="mt-0.5 shrink-0 text-[#98C379]" />
-                          <span className="whitespace-normal break-words text-[#FAFAF9]/85">
-                            {item}
-                          </span>
+                          <Check size={13} className="mt-0.5 shrink-0 text-[#C4B5FD]" />
+                          <span className="whitespace-normal break-words">{item}</span>
                         </li>
                       ))}
                     </ul>

@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { getPrisma } from "@/lib/prisma";
 import { logDatabaseFallback } from "@/lib/database-error";
 
@@ -37,14 +38,18 @@ export const defaultProfile: Profile = {
   updated_at: "2026-01-01T00:00:00.000Z",
 };
 
-export async function getProfile(): Promise<Profile> {
-  const prisma = getPrisma();
-  if (!prisma) return defaultProfile;
-  try {
-    const profile = await prisma.profile.findUnique({ where: { id: 1 } });
-    return profile ? { ...defaultProfile, ...profile, updated_at: profile.updated_at.toISOString() } : defaultProfile;
-  } catch (error) {
-    logDatabaseFallback("Could not load the portfolio profile from the database", error);
-    return defaultProfile;
-  }
-}
+export const getProfile = unstable_cache(
+  async (): Promise<Profile> => {
+    const prisma = getPrisma();
+    if (!prisma) return defaultProfile;
+    try {
+      const profile = await prisma.profile.findUnique({ where: { id: 1 } });
+      return profile ? { ...defaultProfile, ...profile, updated_at: profile.updated_at.toISOString() } : defaultProfile;
+    } catch (error) {
+      logDatabaseFallback("Could not load the portfolio profile from the database", error);
+      return defaultProfile;
+    }
+  },
+  ["portfolio-profile"],
+  { revalidate: 60, tags: ["portfolio", "profile"] }
+);

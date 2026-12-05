@@ -1,9 +1,11 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowDown, ArrowRight, LayoutGrid, LockKeyhole } from "lucide-react";
 import { CommandPalette } from "@/components/portfolio/command-palette";
 import { ContactSection } from "@/components/portfolio/contact-section";
+import { CurvedArrowDoodle } from "@/components/portfolio/doodles";
+import { EndorsementsSection } from "@/components/portfolio/endorsements-section";
 import { HeroPortrait } from "@/components/portfolio/hero-portrait";
 import { MockupRibbon } from "@/components/portfolio/mockup-ribbon";
 import { ProcessGrid } from "@/components/portfolio/process-grid";
@@ -16,6 +18,7 @@ const TECH_FILTERS = ["Next.js", "TypeScript", "React", "Tailwind CSS", "Postgre
 
 export function PortfolioHome({ projects, profile }: { projects: Project[]; profile: Profile }) {
   const [filter, setFilter] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
   const visible = useMemo(
     () =>
@@ -26,6 +29,8 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
         : projects,
     [filter, projects]
   );
+
+  const displayedProjects = showAll || filter ? visible : visible.slice(0, 4);
 
   const initials = profile.full_name
     .split(/\s+/)
@@ -46,8 +51,9 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
         </Link>
 
         <nav className="main-nav">
+          <a href="#home">Home</a>
           <a href="#services">Services</a>
-          <a href="#projects">Projects</a>
+          <a href="#portfolio">Portfolio</a>
           <a href="#process">Process</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -57,6 +63,15 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
           <Link className="admin-link" href="/admin" aria-label="Owner admin">
             <LockKeyhole size={15} />
           </Link>
+          <div className="relative hidden items-center sm:flex">
+            <CurvedArrowDoodle className="-mr-1 h-7 w-10 rotate-6 opacity-80" />
+            <a
+              href="#contact"
+              className="rounded-full border border-[#A78BFA]/45 bg-gradient-to-r from-[#7C3AED] to-[#5B21B6] px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_-4px_rgba(124,58,237,0.6)] transition hover:brightness-110"
+            >
+              Let&apos;s Talk
+            </a>
+          </div>
         </div>
       </header>
 
@@ -65,7 +80,9 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
         <section className="hero-grid items-stretch" id="home">
           <article className="hero-panel panel">
             <div className="hero-topline">
-              <span className="micro-label">{profile.role_title.toUpperCase()} • INFORMATION SYSTEMS</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(167,139,250,0.3)] bg-[#13112B] px-3 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#C4B5FD]">
+                {profile.role_title} &amp; IS Specialist
+              </span>
               {profile.available_for_work && (
                 <span className="availability">
                   <i /> {profile.avatar_badge_text.toUpperCase()}
@@ -74,7 +91,6 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
             </div>
 
             <div className="hero-content">
-              <div className="hero-index">PORTFOLIO / 2026</div>
               <h1>
                 {profile.hero_headline_prefix}{" "}
                 <em>{profile.hero_headline_highlight}</em>
@@ -84,8 +100,8 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
                 <a className="gold-button" href="#contact">
                   Hire Me <ArrowRight size={15} />
                 </a>
-                <a className="quiet-link" href="#projects">
-                  Latest Work <ArrowDown size={14} />
+                <a className="quiet-link" href="#portfolio">
+                  <LayoutGrid size={15} /> Latest Work
                 </a>
               </div>
             </div>
@@ -96,7 +112,6 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
                 SCROLL TO EXPLORE <ArrowDown size={12} />
               </span>
             </div>
-            <div className="hero-watermark">01</div>
           </article>
 
           <HeroPortrait
@@ -107,14 +122,14 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
           />
         </section>
 
-        {/* 2. Horizontal Project Mockup Ribbon */}
+        {/* 2. Double-Row Horizontal UI Mockup Showcase Ribbon */}
         <MockupRibbon projects={projects} />
 
-        {/* 3. "What I Do" Interactive Service Selector */}
+        {/* 3. "WHAT I DO" Interactive Service Accordion */}
         <ServicesSection />
 
-        {/* 4. Featured Projects Bento Grid + Case Study Modal */}
-        <section className="section-block projects-section" id="projects">
+        {/* 4. Selected Projects Showcase Grid */}
+        <section className="section-block projects-section" id="portfolio">
           <div className="section-overline">
             <span>02 / SELECTED WORK</span>
             <span>
@@ -124,7 +139,7 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
 
           <div className="section-title-row">
             <h2>
-              Built with <em>purpose.</em>
+              Selected <em>Projects.</em>
             </h2>
             <p>
               Thoughtful products for real
@@ -140,8 +155,8 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
               onClick={() => setFilter("")}
               className={`rounded-full border px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-xs transition ${
                 filter === ""
-                  ? "border-[#E5C07B] bg-[#E5C07B]/15 text-[#E5C07B]"
-                  : "border-[#27272A] bg-[#141417] text-[#A1A1AA] hover:border-[#E5C07B]/40 hover:text-[#FAFAF9]"
+                  ? "border-[#A78BFA] bg-[#7C3AED]/25 text-white shadow-[0_0_16px_rgba(124,58,237,0.35)]"
+                  : "border-[rgba(139,92,246,0.2)] bg-[#13112B] text-[#9CA3AF] hover:border-[#A78BFA]/50 hover:text-white"
               }`}
             >
               All
@@ -155,8 +170,8 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
                   onClick={() => setFilter(active ? "" : tech)}
                   className={`rounded-full border px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-xs transition ${
                     active
-                      ? "border-[#E5C07B] bg-[#E5C07B]/15 text-[#E5C07B]"
-                      : "border-[#27272A] bg-[#141417] text-[#A1A1AA] hover:border-[#E5C07B]/40 hover:text-[#FAFAF9]"
+                      ? "border-[#A78BFA] bg-[#7C3AED]/25 text-white shadow-[0_0_16px_rgba(124,58,237,0.35)]"
+                      : "border-[rgba(139,92,246,0.2)] bg-[#13112B] text-[#9CA3AF] hover:border-[#A78BFA]/50 hover:text-white"
                   }`}
                 >
                   {tech}
@@ -166,19 +181,34 @@ export function PortfolioHome({ projects, profile }: { projects: Project[]; prof
           </div>
 
           <div className="projects-grid">
-            {visible.map((project) => (
+            {displayedProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
           {visible.length === 0 && (
             <div className="empty-projects">No projects use {filter} yet.</div>
           )}
+
+          {!filter && visible.length > 4 && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="quiet-link"
+              >
+                {showAll ? "Show Fewer Projects" : "Explore All Projects"} <ArrowRight size={14} />
+              </button>
+            </div>
+          )}
         </section>
 
-        {/* 5. Numbered Process Grid (01–06) */}
+        {/* 5. Numbered 6-Step Workflow Grid */}
         <ProcessGrid />
 
-        {/* 6. Interactive Inquiry Contact Footer */}
+        {/* 6. Social Proof / Endorsements */}
+        <EndorsementsSection />
+
+        {/* 7. Interactive Multi-Chip Project Inquiry Footer */}
         <ContactSection profile={profile} />
 
         <footer className="site-footer">

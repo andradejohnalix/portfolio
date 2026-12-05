@@ -1,39 +1,41 @@
+import { SparkleDoodle } from "@/components/portfolio/doodles";
+
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Requirements & Workflow Mapping",
+    title: "Understand",
     description:
-      "Analyze operational bottlenecks, user roles, and edge cases using structured process flows before writing code.",
+      "Analyze business workflows, user roles, and operational goals before writing code.",
   },
   {
     step: "02",
-    title: "Relational Schema & Architecture",
+    title: "Architect",
     description:
-      "Model normalized PostgreSQL tables, entity relationships, RLS policies, and API contracts for data integrity.",
+      "Design relational PostgreSQL schemas, API routes, and system flows for data integrity.",
   },
   {
     step: "03",
-    title: "Interface & Kiosk Prototyping",
+    title: "Wireframe",
     description:
-      "Design high-contrast, intuitive layouts for admin dashboards, public portals, and self-service screens.",
+      "Map responsive screens, kiosk layouts, and user journeys so every flow feels intuitive.",
   },
   {
     step: "04",
-    title: "Full-Stack Type-Safe Build",
+    title: "UI Design",
     description:
-      "Develop modular components and server logic using Next.js, TypeScript, Prisma/Supabase, and Tailwind CSS.",
+      "Craft clean, accessible interfaces with modern typography and clear visual hierarchy.",
   },
   {
     step: "05",
-    title: "Validation & Edge-Case Testing",
+    title: "Full-Stack Build",
     description:
-      "Test role permissions, concurrent data updates, responsive breakpoints, and zero-error TypeScript builds.",
+      "Develop type-safe frontend and backend features with Next.js, TypeScript & Prisma.",
   },
   {
     step: "06",
-    title: "Production Deployment & Handover",
+    title: "Deploy & Support",
     description:
-      "Deploy to Vercel with environment hardening, live cache revalidation, and documentation for smooth daily use.",
+      "Launch on Vercel/cloud with CI/CD, security policies, and ongoing iteration.",
   },
 ];
 
@@ -42,13 +44,16 @@ export function ProcessGrid() {
     <section className="section-block" id="process">
       <div className="section-overline">
         <span>03 / ENGINEERING WORKFLOW</span>
-        <span>FROM IDEA TO PRODUCTION</span>
+        <span>FROM IDEA TO INTERFACE &amp; PRODUCTION</span>
       </div>
 
       <div className="section-title-row">
-        <h2>
-          From Idea to <em>Production.</em>
-        </h2>
+        <div className="flex items-center gap-3">
+          <h2>
+            From Idea to <em>Production.</em>
+          </h2>
+          <SparkleDoodle className="h-7 w-7 shrink-0" />
+        </div>
         <p>
           A structured, transparent process
           <br />
@@ -60,18 +65,21 @@ export function ProcessGrid() {
         {PROCESS_STEPS.map((item) => (
           <article
             key={item.step}
-            className="group rounded-[10px] border border-[#27272A] bg-[#141417] p-6 transition hover:border-[#E5C07B]/60"
+            className="group relative overflow-hidden rounded-[16px] border border-[rgba(139,92,246,0.18)] bg-[rgba(22,19,54,0.72)] p-6 backdrop-blur-md transition hover:border-[#A78BFA]/60"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold tracking-widest text-[#E5C07B]">
-                {item.step}
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#27272A] transition group-hover:bg-[#98C379]" />
-            </div>
-            <h3 className="mt-4 font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#FAFAF9]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-2 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold text-white/[0.06] transition group-hover:text-[#A78BFA]/20"
+            >
+              {item.step}
+            </span>
+            <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-medium tracking-widest text-[#A78BFA]">
+              STEP {item.step}
+            </span>
+            <h3 className="mt-3 font-[family-name:var(--font-jakarta)] text-lg font-bold text-white">
               {item.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+            <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
               {item.description}
             </p>
           </article>

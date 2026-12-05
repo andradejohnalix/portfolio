@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { getPrisma } from "@/lib/prisma";
 import { logDatabaseFallback } from "@/lib/database-error";
 
@@ -26,13 +27,14 @@ export const demoProjects: Project[] = [{
   is_featured: true, created_at: "2025-01-01T00:00:00.000Z",
 }];
 
-export async function getProjects(): Promise<Project[]> {
-  const prisma = getPrisma();
-  if (!prisma) return demoProjects;
-  try {
-    const projects = await prisma.project.findMany({
-      orderBy: [{ is_featured: "desc" }, { created_at: "desc" }],
-    });
+export const getProjects = unstable_cache(
+  async (): Promise<Project[]> => {
+    const prisma = getPrisma();
+    if (!prisma) return demoProjects;
+    try {
+      const projects = await prisma.project.findMany({
+        orderBy: [{ is_featured: "desc" }, { created_at: "desc" }],
+      });
     // Keep the original portfolio work visible if a fresh/empty database is
     // connected before its seed migration has been applied.
     return projects.length
@@ -42,4 +44,7 @@ export async function getProjects(): Promise<Project[]> {
     logDatabaseFallback("Could not load portfolio projects from the database", error);
     return demoProjects;
   }
-}
+  },
+  ["portfolio-projects"],
+  { revalidate: 60, tags: ["portfolio", "projects"] }
+);
